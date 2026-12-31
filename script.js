@@ -25,7 +25,7 @@ memories.style.display = "none";
 // ===== THE SURPRISE LETTER =====
 const specialMessage = `
 <h2>🎉 HAPPY NEW YEAR 2027! 🎉</h2>
-<h3>Dear Yusra Khan ❤️</h3>
+<h3>Dear Kashan Akhtar ❤️</h3>
 <p>Here we are, beginning another beautiful year! A fresh chapter, new opportunities and countless possibilities.</p>
 <p>Thank you for every laugh, every conversation, and every unforgettable moment of our friendship.</p>
 <h3>My wishes for you ✨</h3>
