@@ -1,0 +1,849 @@
+/* BASIC RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* MAIN BACKGROUND */
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at top,
+            #28345c,
+            #10172e 50%,
+            #050711 100%
+        );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Georgia, serif;
+    color: white;
+    padding: 25px;
+}
+
+/* CELEBRATION CARD */
+.celebration {
+    width: 100%;
+    max-width: 550px;
+    padding: 45px 25px;
+    text-align: center;
+
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(232,196,125,0.4);
+    border-radius: 20px;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+/* SMALL HEADING */
+.welcome {
+    color: #e8c47d;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
+}
+
+/* MAIN TITLE */
+h1 {
+    font-size: 35px;
+    line-height: 1.3;
+    font-weight: normal;
+    letter-spacing: 2px;
+}
+
+h1 span {
+    display: block;
+    font-size: 90px;
+    color: #e8c47d;
+    margin-top: 10px;
+    text-shadow: 0 0 25px #e8c47d55;
+}
+
+/* GOLDEN LINE */
+.line {
+    width: 80px;
+    height: 1px;
+    background: #e8c47d;
+    margin: 25px auto;
+}
+
+/* FRIEND'S NAME */
+h2 {
+    color: #e8c47d;
+    font-size: 23px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+/* MESSAGE */
+.message {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #d0d2df;
+}
+
+/* SURPRISE BUTTON */
+button {
+    margin-top: 30px;
+    padding: 15px 25px;
+
+    background: #e8c47d;
+    color: #10172e;
+
+    border: none;
+    border-radius: 30px;
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 480px) {
+
+    .celebration {
+        padding: 40px 20px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    h1 span {
+        font-size: 75px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .message {
+        font-size: 14px;
+    }
+}
+/* ===== MEMORIES SLIDESHOW ===== */
+
+.memories {
+    width: 100%;
+    max-width: 550px;
+    margin: 60px auto 20px;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.memories h2 {
+    color: #e8c47d;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.memory-intro {
+    color: #d0d2df;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* SLIDESHOW FRAME */
+
+.slideshow {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+
+    border: 2px solid #e8c47d;
+    border-radius: 18px;
+
+    background: #10172e;
+    box-shadow: 0 10px 35px #0008;
+}
+
+/* INDIVIDUAL SLIDES */
+
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+/* PHOTO */
+
+.slide img {
+    width: 100%;
+    height: 285px;
+    object-fit: cover;
+    display: block;
+}
+
+/* PHOTO CAPTION */
+
+.slide p {
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #e8c47d;
+    font-family: Georgia, serif;
+    font-size: 16px;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 480px) {
+
+    .slideshow {
+        height: 300px;
+    }
+
+    .slide img {
+        height: 235px;
+    }
+
+    .memories h2 {
+        font-size: 23px;
+    }
+}
+/* ===== NEW YEAR CELEBRATION ===== */
+
+#surpriseMessage {
+    display: none;
+    margin: 25px auto;
+    padding: 25px 18px;
+    max-width: 500px;
+    color: #fff;
+    background: linear-gradient(145deg, #172342, #302044);
+    border: 1px solid #e8c47d;
+    border-radius: 18px;
+    line-height: 1.9;
+    text-align: center;
+    box-shadow: 0 0 25px #e8c47d55;
+    animation: messageReveal 1.2s ease both;
+}
+
+@keyframes messageReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Falling confetti */
+
+.confetti-piece {
+    position: fixed;
+    top: -20px;
+    z-index: 9999;
+    pointer-events: none;
+    animation: confettiFall 4s linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(900deg);
+        opacity: 0;
+    }
+}
+/* ===== REAL FIREWORKS CANVAS ===== */
+
+#fireworksCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9998;
+}
+
+/* Glowing celebration heading */
+
+.celebration h1 {
+    animation: goldenGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes goldenGlow {
+    from {
+        text-shadow: 0 0 8px #e8c47d;
+    }
+    to {
+        text-shadow: 0 0 25px #ffd700,
+                     0 0 45px #ff9d00;
+    }
+}
+/* ==================================
+   NEW YEAR 2027 — CINEMATIC THEME
+================================== */
+
+body {
+    background:
+        radial-gradient(ellipse at 50% 0%, #26345c 0%, transparent 55%),
+        radial-gradient(ellipse at 10% 80%, #30204c 0%, transparent 45%),
+        linear-gradient(145deg, #050916, #10152c 55%, #080b18);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Georgia, serif;
+}
+
+/* Magical sparkling background */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 15% 20%, #fff 50%, transparent),
+        radial-gradient(2px 2px at 75% 15%, #ffe6a3 50%, transparent),
+        radial-gradient(2px 2px at 45% 65%, #fff 50%, transparent),
+        radial-gradient(2px 2px at 85% 75%, #ffd780 50%, transparent),
+        radial-gradient(1px 1px at 30% 85%, #fff 50%, transparent);
+    background-size: 250px 250px;
+    animation: starTwinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes starTwinkle {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+/* Main celebration card */
+
+.celebration {
+    position: relative;
+    z-index: 1;
+    width: min(90%, 650px);
+    margin: 45px auto;
+    padding: 45px 25px;
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.09),
+        rgba(255,255,255,.025)
+    );
+
+    border: 1px solid rgba(232,196,125,.55);
+    border-radius: 25px;
+
+    box-shadow:
+        0 0 35px rgba(232,196,125,.12),
+        0 25px 70px rgba(0,0,0,.5);
+
+    backdrop-filter: blur(12px);
+    animation: cardEntrance 1.5s ease both;
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Welcome text */
+
+.welcome {
+    color: #f4d58d;
+    letter-spacing: 5px;
+    font-size: 12px;
+    text-shadow: 0 0 15px #e8c47d;
+}
+
+/* Main heading */
+
+.celebration h1 {
+    color: #ffe5a3;
+    font-size: clamp(35px, 8vw, 65px);
+    line-height: 1.3;
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 0 10px #e8c47d,
+        0 0 25px #c89b42,
+        0 0 45px #9b6d25;
+}
+
+.celebration h1 span {
+    display: block;
+    font-size: 1.25em;
+    background: linear-gradient(
+        90deg, #fff1bb, #d8a847, #fff1bb
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* Golden divider */
+
+.line {
+    width: 120px;
+    height: 2px;
+    margin: 22px auto;
+    background: linear-gradient(90deg, transparent, #f4d58d, transparent);
+    box-shadow: 0 0 15px #e8c47d;
+}
+
+/* Friend's name */
+
+.celebration h2 {
+    color: #f5d48e;
+    text-shadow: 0 0 15px #d6a84e;
+}
+
+/* Main message */
+
+.celebration .message {
+    color: #e1e5f3;
+    line-height: 1.9;
+    font-size: 16px;
+    max-width: 460px;
+    margin: 20px auto;
+}
+
+/* Luxury button */
+
+#surpriseBtn {
+    padding: 16px 28px;
+    margin-top: 20px;
+    border: 1px solid #ffe3a0;
+    border-radius: 50px;
+
+    color: #17101a;
+    background: linear-gradient(135deg, #fff0b7, #c7963d);
+
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    box-shadow:
+        0 0 15px #e8c47d88,
+        0 0 35px #e8c47d33;
+
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+#surpriseBtn:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 35px #ffd36b;
+}
+
+/* Memories section */
+
+.memories {
+    position: relative;
+    z-index: 1;
+}
+
+.memories h2 {
+    text-shadow: 0 0 18px #e8c47d;
+}
+
+.slideshow {
+    border: 2px solid #e8c47d;
+    box-shadow:
+        0 0 15px #e8c47d55,
+        0 0 40px #e8c47d22;
+}
+
+/* Special message glass panel */
+
+#surpriseMessage {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(
+        145deg,
+        rgba(35,48,83,.96),
+        rgba(35,20,55,.96)
+    );
+
+    border: 1px solid #e8c47d;
+    box-shadow:
+        0 0 25px #e8c47d55,
+        inset 0 0 25px #ffffff08;
+}
+
+/* Mobile refinement */
+
+@media (max-width: 480px) {
+    .celebration {
+        width: 88%;
+        margin: 25px auto;
+        padding: 35px 15px;
+    }
+
+    .welcome {
+        letter-spacing: 3px;
+    }
+
+    .celebration .message {
+        font-size: 14px;
+    }
+
+    #surpriseBtn {
+        font-size: 13px;
+        padding: 14px 20px;
+    }
+}
+/* ===== CINEMATIC LOCK SCREEN ===== */
+
+#lockScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background:
+        radial-gradient(circle at center, #28375c, #080c1b 75%);
+
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.lock-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 23px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,.07);
+    border: 1px solid #e8c47d;
+    border-radius: 25px;
+
+    box-shadow:
+        0 0 30px #e8c47d33,
+        0 0 70px #e8c47d18;
+
+    backdrop-filter: blur(15px);
+
+    animation: lockEntrance 1.3s ease;
+}
+
+@keyframes lockEntrance {
+    from {
+        opacity: 0;
+        transform: scale(.8) translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.lock-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+    animation: lockGlow 2s infinite alternate;
+}
+
+@keyframes lockGlow {
+    from { filter: drop-shadow(0 0 5px gold); }
+    to { filter: drop-shadow(0 0 25px gold); }
+}
+
+.lock-label {
+    color: #e8c47d;
+    letter-spacing: 4px;
+    font-size: 11px;
+}
+
+.lock-card h1 {
+    color: #ffe4a1;
+    font-size: 29px;
+    text-shadow: 0 0 15px #e8c47d;
+}
+
+.lock-description {
+    color: #d9ddec;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.lock-card label {
+    display: block;
+    color: #f4d58d;
+    margin: 25px 0 12px;
+}
+
+#birthdayInput {
+    width: 90%;
+    padding: 14px;
+    border: 1px solid #e8c47d;
+    border-radius: 12px;
+    background: #111a32;
+    color: white;
+    font-size: 16px;
+}
+
+#unlockBtn {
+    display: block;
+    width: 90%;
+    margin: 20px auto 10px;
+    padding: 15px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: linear-gradient(135deg, #ffe7a2, #c7973e);
+    color: #17101a;
+
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+
+    box-shadow: 0 0 20px #e8c47d55;
+}
+
+#unlockBtn:hover {
+    transform: scale(1.04);
+}
+
+#lockError {
+    color: #ff8e9b;
+    font-size: 13px;
+}
+
+.lock-footer {
+    color: #d4bd8a;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+#lockScreen.unlocked {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+/* ===== NEW YEAR COUNTDOWN DESIGN ===== */
+
+.countdown-section {
+  margin: 45px auto;
+  padding: 30px 15px;
+  max-width: 650px;
+  text-align: center;
+  background: linear-gradient(145deg, #111b35, #25203b);
+  border: 1px solid #e8c47d;
+  border-radius: 22px;
+  box-shadow: 0 0 30px #e8c47d33;
+}
+
+.countdown-section h2 {
+  color: #ffe5a0;
+  font-size: 27px;
+  text-shadow: 0 0 15px #e8c47d;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.countdown div {
+  padding: 17px 5px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid #e8c47d88;
+  border-radius: 14px;
+  box-shadow: 0 0 15px #e8c47d22;
+}
+
+.countdown span {
+  display: block;
+  color: #ffd981;
+  font-size: 32px;
+  font-weight: bold;
+  text-shadow: 0 0 15px #e8c47d;
+}
+
+.countdown small {
+  display: block;
+  margin-top: 8px;
+  color: #d9ddec;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+#countdownMessage {
+  color: #ffe5a0;
+  font-size: 15px;
+  margin-top: 20px;
+}
+
+@media (max-width: 450px) {
+  .countdown {
+    gap: 6px;
+  }
+
+  .countdown span {
+    font-size: 23px;
+  }
+
+  .countdown-section h2 {
+    font-size: 22px;
+  }
+}
+/* ===== COUNTDOWN CINEMATIC ANIMATION ===== */
+
+.countdown-section {
+  position: relative;
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+.countdown-section::before {
+  content: "✦  ·  ✧  ·  ✦  ·  ✧  ·  ✦";
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 100%;
+  color: #ffe5a0;
+  letter-spacing: 12px;
+  opacity: 0.6;
+  animation: starShine 3s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes starShine {
+  from { opacity: 0.2; transform: translateY(0); }
+  to { opacity: 0.9; transform: translateY(8px); }
+}
+
+.countdown div {
+  perspective: 600px;
+  animation: countdownFloat 2s ease-in-out infinite alternate;
+}
+
+.countdown div:nth-child(2) { animation-delay: .2s; }
+.countdown div:nth-child(3) { animation-delay: .4s; }
+.countdown div:nth-child(4) { animation-delay: .6s; }
+
+.countdown span {
+  animation: numberGlow 1.5s ease-in-out infinite alternate;
+  transform-style: preserve-3d;
+}
+
+@keyframes countdownFloat {
+  from { transform: translateY(0) rotateX(0deg); }
+  to { transform: translateY(-7px) rotateX(8deg); }
+}
+
+@keyframes numberGlow {
+  from { text-shadow: 0 0 8px #e8c47d; }
+  to { text-shadow: 0 0 25px #ffd700, 0 0 40px #ff9d00; }
+}
+
+/* ===== COUNTDOWN READY EFFECT ===== */
+
+.countdown-section {
+  transition: transform .8s ease, box-shadow .8s ease;
+}
+
+.countdown-section.ready {
+  transform: scale(1.03);
+  box-shadow: 0 0 45px #ffd700aa;
+}
+
+/* ===== VIEW MY SURPRISE BUTTON ===== */
+
+#surpriseBtn {
+  display: none;
+  margin: 25px auto;
+  padding: 16px 32px;
+  border: 1px solid #ffe5a0;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #ffe7a2, #c7973e);
+  color: #17101a;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #e8c47d77;
+  animation: surprisePulse 1.5s infinite alternate;
+}
+
+#surpriseBtn:hover {
+  transform: scale(1.08);
+}
+
+@keyframes surprisePulse {
+  from { box-shadow: 0 0 12px #e8c47d55; }
+  to { box-shadow: 0 0 35px #ffd700cc; }
+}
+
+/* ===== HIDDEN MEMORIES UNTIL REVEAL ===== */
+
+#memories {
+  display: none;
+}
+
+#surpriseMessage {
+  display: none;
+}
+
+/* ===== CINEMATIC FINAL REVEAL ===== */
+
+.celebration.revealed #surpriseMessage {
+  animation: finalReveal 1.5s ease both;
+}
+
+.celebration.revealed #memories {
+  animation: finalReveal 2s ease both;
+}
+
+@keyframes finalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(45px) scale(.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===== PHOTO MEMORY GLOW ===== */
+
+.slideshow {
+  box-shadow: 0 0 25px #e8c47d55;
+  border: 1px solid #e8c47d;
+}
+
+/* ===== MOBILE ADJUSTMENT ===== */
+
+@media (max-width: 450px) {
+  .countdown-section {
+    padding: 35px 10px;
+  }
+
+  #surpriseBtn {
+    font-size: 14px;
+    padding: 14px 22px;
+  }
+}
